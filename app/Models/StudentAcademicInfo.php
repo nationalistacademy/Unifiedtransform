@@ -18,6 +18,11 @@ class StudentAcademicInfo extends Model
     protected $fillable = [
         'student_id',
         'board_reg_no',
+        'aiou_roll_number',
+        'aiou_registration_number',
+        'program',
+        'semester',
+        'subject_code',
     ];
 
     /**
