@@ -20,7 +20,7 @@
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
                           <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
-                          <li class="breadcrumb-item"><a href="{{route('student.list.show')}}">Student List</a></li>
+                          <li class="breadcrumb-item"><a href="{{route('student.list.show')}}">Coaching Student List</a></li>
                           <li class="breadcrumb-item active" aria-current="page">Profile</li>
                         </ol>
                     </nav>
@@ -48,7 +48,7 @@
                             </div>
                             <div class="col-sm-8 col-md-9">
                                 <div class="p-3 mb-3 border rounded bg-white">
-                                    <h6>Student Information</h6>
+                                    <h6>Coaching Student Information</h6>
                                     <table class="table table-responsive mt-3">
                                         <tbody>
                                             <tr>
@@ -118,18 +118,30 @@
                                     </table>
                                 </div>
                                 <div class="p-3 mb-3 border rounded bg-white">
-                                    <h6>Academic Information</h6>
+                                    <h6>AIOU Academic Information</h6>
                                     <table class="table table-responsive mt-3">
                                         <tbody>
                                             <tr>
-                                                <th scope="row">Class:</th>
+                                                <th scope="row">Coaching Batch:</th>
                                                 <td>{{$promotion_info->section->schoolClass->class_name}}</td>
-                                                <th>Board Reg. No.:</th>
-                                                <td>{{$student->academic_info->board_reg_no}}</td>
+                                                <th>AIOU Roll Number:</th>
+                                                <td>{{optional($student->academic_info)->aiou_roll_number ?: optional($student->academic_info)->board_reg_no}}</td>
                                             </tr>
                                             <tr>
                                                 <th scope="row">Section:</th>
                                                 <td colspan="3">{{$promotion_info->section->section_name}}</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">AIOU Registration Number:</th>
+                                                <td>{{optional($student->academic_info)->aiou_registration_number ?: '—'}}</td>
+                                                <th>Program:</th>
+                                                <td>{{optional($student->academic_info)->program ?: '—'}}</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Semester:</th>
+                                                <td>{{optional($student->academic_info)->semester ?: '—'}}</td>
+                                                <th>Subject Code:</th>
+                                                <td>{{optional($student->academic_info)->subject_code ?: '—'}}</td>
                                             </tr>
                                         </tbody>
                                     </table>
