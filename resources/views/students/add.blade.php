@@ -158,6 +158,26 @@
                                     <label for="inputBoardRegistrationNumber" class="form-label">Board registration No.</label>
                                     <input type="text" class="form-control" id="inputBoardRegistrationNumber" name="board_reg_no" placeholder="Registration No." value="{{old('board_reg_no')}}">
                                 </div>
+                                <div class="col-md-6">
+                                    <label for="aiouRollNumber" class="form-label">AIOU Roll Number</label>
+                                    <input type="text" class="form-control" id="aiouRollNumber" name="aiou_roll_number" value="{{old('aiou_roll_number')}}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="aiouRegistrationNumber" class="form-label">AIOU Registration Number</label>
+                                    <input type="text" class="form-control" id="aiouRegistrationNumber" name="aiou_registration_number" value="{{old('aiou_registration_number')}}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="aiouProgram" class="form-label">Program (e.g. BS English, B.Ed, MA)</label>
+                                    <input type="text" class="form-control" id="aiouProgram" name="program" value="{{old('program')}}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="aiouSemester" class="form-label">Semester</label>
+                                    <input type="text" class="form-control" id="aiouSemester" name="semester" value="{{old('semester')}}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="aiouSubjectCode" class="form-label">Subject Code</label>
+                                    <input type="text" class="form-control" id="aiouSubjectCode" name="subject_code" value="{{old('subject_code')}}">
+                                </div>
                                 <input type="hidden" name="session_id" value="{{$current_school_session_id}}">
                             </div>
                             <div class="row mt-4">
