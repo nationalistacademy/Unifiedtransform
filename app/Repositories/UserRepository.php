@@ -144,6 +144,10 @@ class UserRepository implements UserInterface {
                 // Update Student's ID card number
                 $promotionRepository = new PromotionRepository();
                 $promotionRepository->update($request, $request['student_id']);
+
+                // Update AIOU academic profile fields; preserve board_reg_no.
+                $studentAcademicInfoRepository = new StudentAcademicInfoRepository();
+                $studentAcademicInfoRepository->update($request, $request['student_id']);
             });
         } catch (\Exception $e) {
             throw new \Exception('Failed to update Student. '.$e->getMessage());
