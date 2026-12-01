@@ -1,7 +1,7 @@
 {
     "name": "changeweb/unifiedtransform",
     "type": "project",
-    "description": "The School Management App.",
+    "description": "AIOU Coaching Management Portal.",
     "keywords": ["framework", "laravel"],
     "license": "MIT",
     "require": {
