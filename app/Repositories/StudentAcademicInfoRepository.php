@@ -20,4 +20,22 @@ class StudentAcademicInfoRepository {
             throw new \Exception('Failed to create Student academic information. '.$e->getMessage());
         }
     }
+
+    /**
+     * Update AIOU fields while retaining existing academic identifiers.
+     * Maujooda academic record ko delete ya recreate nahi karte.
+     */
+    public function update($request, $student_id) {
+        try {
+            $info = StudentAcademicInfo::firstOrNew(['student_id' => $student_id]);
+            $info->aiou_roll_number = $request['aiou_roll_number'] ?? null;
+            $info->aiou_registration_number = $request['aiou_registration_number'] ?? null;
+            $info->program = $request['program'] ?? null;
+            $info->semester = $request['semester'] ?? null;
+            $info->subject_code = $request['subject_code'] ?? null;
+            $info->save();
+        } catch (\\Exception $e) {
+            throw new \\Exception('Failed to update AIOU academic information. '.$e->getMessage());
+        }
+    }
 }
