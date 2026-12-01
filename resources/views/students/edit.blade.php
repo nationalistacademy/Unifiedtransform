@@ -124,6 +124,29 @@
                                     <input type="text" class="form-control" id="inputParentAddress" name="parent_address" placeholder="634 Main St" required value="{{$parent_info->parent_address}}">
                                 </div>
                             </div>
+                            <div class="row mt-4 g-3">
+                                <h6>AIOU Academic Information</h6>
+                                <div class="col-md-6">
+                                    <label for="aiouRollNumber" class="form-label">AIOU Roll Number</label>
+                                    <input type="text" class="form-control" id="aiouRollNumber" name="aiou_roll_number" value="{{old('aiou_roll_number', optional($student->academic_info)->aiou_roll_number)}}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="aiouRegistrationNumber" class="form-label">AIOU Registration Number</label>
+                                    <input type="text" class="form-control" id="aiouRegistrationNumber" name="aiou_registration_number" value="{{old('aiou_registration_number', optional($student->academic_info)->aiou_registration_number)}}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="aiouProgram" class="form-label">Program</label>
+                                    <input type="text" class="form-control" id="aiouProgram" name="program" placeholder="BS English, B.Ed, MA" value="{{old('program', optional($student->academic_info)->program)}}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="aiouSemester" class="form-label">Semester</label>
+                                    <input type="text" class="form-control" id="aiouSemester" name="semester" value="{{old('semester', optional($student->academic_info)->semester)}}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="aiouSubjectCode" class="form-label">Subject Code</label>
+                                    <input type="text" class="form-control" id="aiouSubjectCode" name="subject_code" value="{{old('subject_code', optional($student->academic_info)->subject_code)}}">
+                                </div>
+                            </div>
                             <div class="row mt-4">
                                 <div class="col-12">
                                     <button type="submit" class="btn btn-sm btn-outline-primary"><i class="bi bi-person-check"></i> Update</button>
