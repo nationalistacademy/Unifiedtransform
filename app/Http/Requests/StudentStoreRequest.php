@@ -50,7 +50,12 @@ class StudentStoreRequest extends FormRequest
             // Academic information
             'class_id'          => 'required',
             'section_id'        => 'required',
-            'board_reg_no'      => 'string',
+            'board_reg_no'      => 'nullable|string|max:100',
+            'aiou_roll_number' => 'nullable|string|max:100',
+            'aiou_registration_number' => 'nullable|string|max:100',
+            'program' => 'nullable|string|max:150',
+            'semester' => 'nullable|string|max:50',
+            'subject_code' => 'nullable|string|max:50',
             'session_id'        => 'required',
             'id_card_number'    => 'required',
         ];
