@@ -27,7 +27,9 @@ RUN sed -i 's|deb.debian.org/debian-security|archive.debian.org/debian-security|
     libpng-dev \
     libjpeg62-turbo-dev \
     libxml2 \
-    wget
+    wget \
+    nginx \
+    gettext-base
 
 # RUN pecl install xdebug-2.9.2 \
 # 	&& docker-php-ext-enable xdebug \
@@ -53,9 +55,16 @@ COPY . /var/www
 # Copy existing application directory permissions
 COPY --chown=www:www . /var/www
 
-# Change current user to www
-USER www
+# Install composer deps incl. dev: routes use Auth::routes() from laravel/ui (a require-dev package)
+RUN composer install --optimize-autoloader --no-interaction --no-scripts && php artisan package:discover --ansi
 
-# Expose port 9000 and start php-fpm server
-EXPOSE 9000
-CMD ["php-fpm"]
+# Nginx template + start script (nginx listens on Railway's $PORT, php-fpm on 127.0.0.1:9000)
+COPY docker/nginx.conf.template /etc/nginx/nginx.conf.template
+COPY docker/fpm-env.conf /usr/local/etc/php-fpm.d/zz-env.conf
+COPY docker/start.sh /usr/local/bin/start.sh
+RUN chmod +x /usr/local/bin/start.sh \
+    && chown -R www:www /var/www/storage /var/www/bootstrap/cache
+
+# Runs as root so nginx master can bind; php-fpm workers drop to www
+EXPOSE 8080
+CMD ["start.sh"]
